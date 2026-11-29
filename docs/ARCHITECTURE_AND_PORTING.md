@@ -2,7 +2,7 @@
 
 This document explains Rimalux's internal architecture and provides the exact mathematical and rendering specifications needed to port the core wallpaper engine (`com.cptodix.rimalux.oled.wallpaper.engine`) to iOS (Swift / CoreGraphics / Metal), Web (TypeScript / Canvas2D / WebGL / SVG), Desktop, or Kotlin Multiplatform (`commonMain`).
 
-Make sure to also read [`../AGENTS.md`](../AGENTS.md) for mandatory project rules and restrictions, [`PATTERNS_DIRECTORY.md`](PATTERNS_DIRECTORY.md) for the complete directory of all 80 patterns, source file locations, and mathematical algorithms, and [`../LICENSE`](../LICENSE) for licensing terms ([PolyForm Perimeter License 1.0.1](https://polyformproject.org/licenses/perimeter/1.0.1)).
+Make sure to also read [`../AGENTS.md`](../AGENTS.md) for mandatory project rules and restrictions, [`PATTERNS_DIRECTORY.md`](PATTERNS_DIRECTORY.md) for the complete directory of all 80 patterns, source file locations, and mathematical algorithms, [`FRESHNESS_ENGINE.md`](FRESHNESS_ENGINE.md) for the shared shuffle-bag anti-repetition and overnight sleep-pacing architecture, and [`../LICENSE`](../LICENSE) for licensing terms ([PolyForm Perimeter License 1.0.1](https://polyformproject.org/licenses/perimeter/1.0.1)).
 
 ---
 
@@ -20,7 +20,8 @@ Make sure to also read [`../AGENTS.md`](../AGENTS.md) for mandatory project rule
 │  • VectorPrimitives.kt        (Vec2, Polygon, ArcSector, PolylineRibbon)  │
 │  • CoverageCalibrator.kt      (200xH 2D coverage rasterizer & underlay)   │
 │  • DeepBlackRatioEngine.kt    (#000000 ratio math, pixel sampler, scale)  │
-│  • ColorHarmonyEngine.kt      (HSV harmony math, OLED shade floor, grad)  │
+│  • ColorHarmonyEngine.kt      (10 HSV harmonies, OLED shade floor, grad)  │
+│  • ControlledFreshnessEngine.kt(Shuffle-bag ledger, hue/category pacing)  │
 │  • WatermarkPlacementSolver.kt(Social safe-zone & SAT empty-spot solver)  │
 └─────────────────────────────────────▲─────────────────────────────────────┘
                                       │
